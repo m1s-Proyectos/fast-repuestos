@@ -1,0 +1,27 @@
+{% extends 'Core/base.html' %}
+{% block title %}Eliminar Empresa | Fast Repuestos{% endblock %}
+{% block navbar_links %}
+    <li class="nav-item"><a class="nav-link" href="#">Administrar Empresa</a></li>
+    <li class="nav-item"><a class="nav-link" href="#"></a></li>
+{% endblock %}
+
+{% block navbar_sesion %}
+    <li class="nav-item">
+        <a class="nav-link" href="{% url 'logout_admin' %}">Cerrar sesión</a>
+    </li>
+    {% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="card shadow p-4 mx-auto text-center" style="max-width: 600px;">
+        <h2 class="mb-3 text-danger">¿Está seguro que desea eliminar esta empresa?</h2>
+        <p><strong>{{ empresa.nombre }}</strong></p>
+        <p>Una vez eliminada, no podrá recuperarse.</p>
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Sí, eliminar</button>
+            <a href="{% url 'administracion_empresa' %}" class="btn btn-secondary ml-2">Cancelar</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

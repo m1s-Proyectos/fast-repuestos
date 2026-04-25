@@ -1,0 +1,36 @@
+{% extends 'Core/base.html' %} 
+{% block title %}Editar Repuesto | Fast Repuestos{% endblock %}
+{% block navbar_links %}
+    <li class="nav-item"><a class="nav-link" href="{% url 'administracion_empresa' %}">Administrar Empresa</a></li>
+    <li class="nav-item"><a class="nav-link" href="#"></a></li>
+{% endblock %}
+
+{% block navbar_sesion %}
+    <li class="nav-item">
+        <a class="nav-link" href="{% url 'logout_admin' %}">Cerrar sesión</a>
+    </li>
+    {% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow-lg">
+                <div class="card-header text-center bg-warning text-white">
+                    <h4 class="mb-0">Editar Repuesto para {{ empresa.nombre }}</h4>
+                </div>
+                <div class="card-body">
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        {{ form.as_p }}
+                        <div class="text-center mt-4">
+                            <button type="submit" class="btn btn-primary px-4">Guardar Cambios</button>
+                            <a href="{% url 'ver_repuestos' empresa.id %}" class="btn btn-secondary">Cancelar</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends 'core/base.html' %}
+{% block navbar_sesion %}
+    <li class="nav-item">
+        <a class="nav-link" href="{% url 'logout_admin' %}">Salir</a>
+    </li>
+    {% endblock %}
+{% block content %}
+<div class="container my-5">
+  <div class="card shadow-lg rounded-4 border-0">
+    <div class="row g-0">
+      <div class="col-md-5">
+        <img src="{{ repuesto.imagen.url }}" alt="Imagen del repuesto" class="img-fluid rounded-start w-100 h-100 object-fit-cover" style="max-height: 400px;">
+      </div>
+      <div class="col-md-7">
+        <div class="card-body p-4">
+          <h2 class="card-title mb-3">{{ repuesto.catalogo_repuesto.nombre }}</h2>
+          <p class="mb-2"><strong>Empresa:</strong> {{ repuesto.empresa.nombre }}</p>
+          <p class="mb-2"><strong>Ubicación:</strong> {{ repuesto.empresa.direccion }}</p>
+           <p class="mb-2"><strong>Modelo Vehiculo Compatible:</strong> {{ repuesto.catalogo_repuesto.modelo_compatible }}</p>
+           <p class="mb-2"><strong>Marca:</strong> {{ repuesto.catalogo_repuesto.marca}}</p>
+          <p class="mb-2"><strong>Categoría:</strong> {{ repuesto.catalogo_repuesto.categoria.nombre }}</p>
+          <p class="mb-2"><strong>Descripción:</strong> {{ repuesto.descripcion_empaquetado }}</p>
+          <p class="mb-3"><strong>Precio:</strong> <span class="text-success fw-bold">${{ repuesto.precio }}</span></p>
+          <a href="{% url 'buscar_repuestos' %}" class="btn btn-outline-primary">← Volver</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+

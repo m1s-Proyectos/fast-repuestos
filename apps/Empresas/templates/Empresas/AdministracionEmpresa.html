@@ -1,0 +1,36 @@
+
+{% extends 'Core/base.html' %}
+{% block title %}Administración Empresa | Fast Repuestos{% endblock %}
+
+{% block navbar_links %}
+    <li class="nav-item"><a class="nav-link" href="{% url 'administracion_empresa' %}">Administrar Empresa</a></li>
+    <li class="nav-item"><a class="nav-link" href="#"></a></li>
+{% endblock %}
+
+{% block navbar_sesion %}
+    <li class="nav-item">
+        <a class="nav-link" href="{% url 'logout_admin' %}">Cerrar sesión</a>
+    </li>
+    {% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="card shadow p-4 mx-auto" style="max-width: 600px;">
+        <h2 class="mb-4 text-center">Panel de Administración de la Empresa</h2>
+        <div class="text-center">
+            <p><strong>Nombre:</strong> {{ empresa.nombre }}</p>
+            <p><strong>N° Registro Mercantil:</strong> {{ empresa.numero_registro }}</p>
+            <p><strong>NIT:</strong> {{ empresa.nit_legal }}</p>
+            <p><strong>Contacto:</strong> {{ empresa.contacto }}</p>
+            <p><strong>Correo:</strong> {{ empresa.correo }}</p>
+            <p><strong>Dirección:</strong> {{ empresa.direccion }}</p>
+        </div>
+    </div>
+
+    <div class="text-center mt-4">
+        <a href="{% url 'gestion_empresa' empresa.id %}" class="btn btn-primary btn-lg">Gestionar Mi Oferta</a>
+        <a href="{% url 'editar_empresa' %}" class="btn btn-warning btn-lg mx-2">Editar Empresa</a>
+        <a href="{% url 'eliminar_empresa' %}" class="btn btn-danger btn-lg">Eliminar Empresa</a>
+    </div>
+</div>
+{% endblock %}

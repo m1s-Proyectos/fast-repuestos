@@ -1,0 +1,189 @@
+{% extends 'Core/base.html' %}
+{% load static %}
+{% block title %}Repuestos Registrados | Fast Repuestos{% endblock %}
+{% block navbar_links %}
+    <li class="nav-item"><a class="nav-link" href="{% url 'administracion_empresa' %}">Administrar Empresa</a></li>
+    <li class="nav-item"><a class="nav-link" href="#"></a></li>
+{% endblock %}
+
+{% block navbar_sesion %}
+    <li class="nav-item">
+        <a class="nav-link" href="{% url 'logout_admin' %}">Cerrar sesión</a>
+    </li>
+    {% endblock %}
+
+{% block content %}
+<style>
+    .sticky-buttons {
+        position: sticky;
+        top: 80px; /* Ajusta si tu navbar tiene otra altura */
+        z-index: 1000;
+        background-color: #fff;
+        padding: 1rem;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .table-container {
+        max-height: 65vh;
+        overflow-y: auto;
+        margin-top: 1rem;
+    }
+
+    .table thead th {
+        background-color: #f8f9fa;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+    }
+
+    .table img {
+        object-fit: cover;
+        border-radius: 8px;
+    }
+
+    .btn-group .btn {
+        min-width: 100px;
+        text-align: center;
+        font-weight: 500;
+        border-radius: 6px;
+    }
+
+    /* NUEVO: Contenedor para título y buscador alineados */
+    .header-search-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+        gap: 1rem;
+    }
+
+    .header-search-container h2 {
+        font-weight: 700;
+        font-size: 1.8rem;
+        color: #2c3e50;
+        margin: 0;
+        flex: 1 1 auto;
+        min-width: 220px;
+    }
+
+    .search-form {
+        flex: 2 1 500px;
+        background: #f5f8fa;
+        padding: 1rem 1.5rem;
+        border-radius: 10px;
+        box-shadow: 0 2px 6px rgb(0 0 0 / 0.1);
+    }
+
+    .search-form .row > div {
+        margin-bottom: 0.5rem;
+    }
+
+    .search-form .btn-primary {
+        font-weight: 600;
+        padding: 0.45rem 0;
+        font-size: 1.1rem;
+        border-radius: 6px;
+        transition: background-color 0.3s ease;
+    }
+
+    .search-form .btn-primary:hover {
+        background-color: #0056b3;
+    }
+
+    /* Input form styling */
+    .search-form input, .search-form select {
+        border-radius: 6px;
+        border: 1px solid #ced4da;
+        padding: 0.45rem 0.75rem;
+        font-size: 1rem;
+        transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    }
+
+    .search-form input:focus, .search-form select:focus {
+        border-color: #80bdff;
+        box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+        outline: none;
+    }
+</style>
+
+
+<div class="header-search-container">
+    <h2>Repuestos Registrados para <span class="text-primary">{{ empresa.nombre }}</span></h2>
+    
+    <form method="get" class="search-form w-100">
+        <div class="row gx-2 align-items-end">
+            <div class="col-md-5">
+                {{ form.nombre.label_tag }}
+                {{ form.nombre }}
+            </div>
+            <div class="col-md-5">
+                {{ form.categoria.label_tag }}
+                {{ form.categoria }}
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-primary w-100">Buscar</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+
+<div class="sticky-buttons d-flex justify-content-center gap-3">
+    <a href="{% url 'agregar_repuesto' empresa.id %}" class="btn btn-success btn-lg">Agregar Nuevo Repuesto</a>
+    <a href="{% url 'gestion_empresa' empresa.id %}" class="btn btn-outline-secondary btn-lg">Volver</a>
+</div>
+
+
+<div class="table-container">
+    {% if repuestos %}
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Categoría</th>
+                    <th>Modelo Vehiculo Compatible</th>
+                    <th>Descripción del Repuesto</th>
+                    <th>Descripción del Empaquetado</th>
+                    <th>Precio</th>
+                    <th>Imagen</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for r in repuestos %}
+                <tr>
+                    <td>{{ r.catalogo_repuesto.nombre }}</td>
+                    <td>{{ r.catalogo_repuesto.categoria.nombre }}</td>
+                    <td>{{ r.catalogo_repuesto.modelo_compatible }}</td>
+                    <td>{{ r.catalogo_repuesto.descripcion }}</td>
+                    <td>{{ r.descripcion_empaquetado }}</td>
+                    <td>${{ r.precio }}</td>
+                    <td><img src="{{ r.imagen.url }}" width="80" height="80" alt="Imagen de {{ r.catalogo_repuesto.nombre }}"></td>
+                    <td>
+                        <div class="btn-group d-flex flex-column gap-1">
+                            <a href="{% url 'editar_repuesto' r.id %}" class="btn btn-warning btn-sm w-100">Editar</a>
+                            <a href="{% url 'eliminar_repuesto' r.id %}" class="btn btn-danger btn-sm w-100"
+                               onclick="return confirm('¿Estás seguro de eliminar este repuesto?')">Eliminar</a>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <div class="alert alert-info text-center p-4 rounded shadow-sm">
+            {% if sin_repuestos %}
+                <strong>No se encontraron repuestos.</strong><br>
+                Actualmente no hay repuestos registrados para esta empresa.
+            {% elif sin_resultados %}
+                <strong>El repuesto solicitado no existe.</strong><br>
+                Prueba con otros términos o categorías.
+            {% else %}
+                No hay repuestos disponibles.
+            {% endif %}
+        </div>
+    {% endif %}
+</div>
+
+{% endblock %}

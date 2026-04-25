@@ -1,0 +1,28 @@
+{% extends 'Core/base.html' %}
+{% block title %}Editar Empresa | Fast Repuestos{% endblock %}
+{% block navbar_links %}
+    <li class="nav-item"><a class="nav-link" href="#">Administrar Empresa</a></li>
+    <li class="nav-item"><a class="nav-link" href="#"></a></li>
+{% endblock %}
+
+{% block navbar_sesion %}
+    <li class="nav-item">
+        <a class="nav-link" href="{% url 'logout_admin' %}">Cerrar sesión</a>
+    </li>
+    {% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="card shadow p-4 mx-auto" style="max-width: 600px;">
+        <h2 class="mb-4 text-center">Editar Datos de la Empresa</h2>
+        <form method="post" novalidate>
+            {% csrf_token %}
+            {{ form.as_p }}
+            <div class="text-center mt-4">
+                <button type="submit" class="btn btn-success">Guardar Cambios</button>
+                <a href="{% url 'administracion_empresa' %}" class="btn btn-secondary ml-2">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

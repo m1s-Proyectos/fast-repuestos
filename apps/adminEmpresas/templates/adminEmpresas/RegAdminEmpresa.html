@@ -1,0 +1,178 @@
+ <!--  Codigo de RegAdminEmpresa.html-->
+{% extends 'Core/base.html' %}
+{% load static %}
+{% load widget_tweaks %}
+
+{% block title %}Inicio | Fast Repuestos{% endblock %}
+
+{% block content %}
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f9f9f9;
+    }
+
+    .container {
+        display: flex;
+        flex-wrap: wrap;
+        min-height: 100vh;
+        align-items: center;
+        justify-content: center;
+        gap: 40px;
+        padding: 40px 20px;
+    }
+
+    .info-box {
+        flex: 1;
+        max-width: 600px;
+    }
+
+    .info-box h1 {
+        font-size: 2rem;
+        font-weight: bold;
+        margin-bottom: 20px;
+        color: #000;
+    }
+
+    .info-box p {
+        font-size: 1rem;
+        color: #555;
+        margin-bottom: 25px;
+    }
+
+    .info-box img {
+        width: 100%;
+        height: auto;
+        border-radius: 12px;
+    }
+
+    .form-box {
+        flex: 1;
+        max-width: 400px;
+        background: #fff;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .form-box h2 {
+        text-align: center;
+        font-size: 1.4rem;
+        margin-bottom: 20px;
+        color: #222;
+    }
+
+    form {
+        display: grid;
+        gap: 15px;
+    }
+
+    .form-control {
+        padding: 12px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        font-size: 14px;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .form-control:focus {
+        border-color: #d7005f;
+        outline: none;
+    }
+
+    .text-danger {
+        font-size: 0.85rem;
+        color: red;
+        margin-top: -8px;
+        margin-bottom: 8px;
+    }
+
+    button {
+        padding: 12px;
+        background-color: #d7005f;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background-color: #b3004e;
+    }
+
+    
+    @media (max-width: 768px) {
+        .container {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .form-box, .info-box {
+            max-width: 100%;
+        }
+
+        .info-box h1 {
+            font-size: 1.6rem;
+        }
+    }
+</style>
+
+<section class="container">
+    <div class="info-box">
+        <h1>Empieza a vender en la app líder en ofertas de Repuestos online</h1>
+        <p>El mejor canal de ventas para tu local, con entregas eficientes y una administración totalmente optimizada.</p>
+        <img src="{% static 'Core/images/fondo.jpg' %}" alt="Imagen de repuestos">
+    </div>
+
+    <div class="form-box">
+        <h2>¡Regístrate como Administrador de tu Empresa ahora mismo!</h2>
+        <form method="POST">
+            {% csrf_token %}
+
+            {{ form.nombre|add_class:"form-control"|attr:"placeholder:Nombre" }}
+            {% if form.nombre.errors %}
+                <div class="text-danger">{{ form.nombre.errors.0 }}</div>
+            {% endif %}
+
+            {{ form.apellido|add_class:"form-control"|attr:"placeholder:Apellido" }}
+            {% if form.apellido.errors %}
+                <div class="text-danger">{{ form.apellido.errors.0 }}</div>
+            {% endif %}
+
+
+            
+            {{ form.nombre_empresa|add_class:"form-control"|attr:"placeholder:Nombre comercial de la Empresa" }}
+            {% if form.nombre_empresa.errors %}
+                <div class="text-danger">{{ form.nombre_empresa.errors.0 }}</div>
+            {% endif %}
+
+            {{ form.telefono|add_class:"form-control"|attr:"placeholder:Teléfono: +503 77777777" }}
+            {% if form.telefono.errors %}
+                <div class="text-danger">{{ form.telefono.errors.0 }}</div>
+            {% endif %}
+
+            {{ form.email|add_class:"form-control"|attr:"placeholder:Correo electrónico" }}
+            {% if form.email.errors %}
+                <div class="text-danger">{{ form.email.errors.0 }}</div>
+            {% endif %}
+
+            {{ form.contraseña|add_class:"form-control"|attr:"placeholder:Contraseña" }}
+            {% if form.contraseña.errors %}
+                <div class="text-danger">{{ form.contraseña.errors.0 }}</div>
+            {% endif %}
+
+            {{ form.confirmar_contraseña|add_class:"form-control"|attr:"placeholder:Confirmar contraseña" }}
+            {% if form.confirmar_contraseña.errors %}
+                <div class="text-danger">{{ form.confirmar_contraseña.errors.0 }}</div>
+            {% endif %}
+            <button type="submit">Comenzar</button>
+
+            
+        </form>
+    </div>
+</section>
+{% endblock %}

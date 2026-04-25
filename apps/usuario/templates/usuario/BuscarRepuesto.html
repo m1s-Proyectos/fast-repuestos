@@ -1,0 +1,256 @@
+
+
+{% extends 'Core/base.html' %}
+{% load static %}
+
+{% block navbar_sesion %}
+    <li class="nav-item">
+        <a class="nav-link" href="{% url 'logout_admin' %}">Salir</a>
+    </li>
+    {% endblock %}
+
+{% block extra_css %}
+<style>
+    .search-input {
+        padding: 10px 15px;
+        border: 1px solid #ced4da;
+        border-radius: 6px;
+    }
+
+    .search-btn {
+        background-color: #dc0b0b;
+        color: #fff;
+        border-radius: 6px;
+        border: none;
+        padding: 10px 20px;
+        transition: background-color 0.3s ease;
+    }
+
+    .search-btn:hover {
+        background-color: #e85c6a;
+    }
+
+    .card-img-top {
+        height: 200px;
+        object-fit: cover;
+    }
+
+    .filters-sidebar {
+        position: sticky;
+        top: 80px;
+    }
+
+    input[type=range].form-range {
+        -webkit-appearance: none;
+        width: 100%;
+        height: 8px;
+        border-radius: 6px;
+        background: #d4edda;
+        outline: none;
+        margin-top: 6px;
+        cursor: pointer;
+        transition: background 0.3s ease;
+    }
+
+    input[type=range].form-range::-webkit-slider-runnable-track {
+        height: 8px;
+        border-radius: 6px;
+        background: linear-gradient(to right, #28a745 0%, #28a745 50%, #d4edda 50%, #d4edda 100%);
+        transition: background 0.3s ease;
+    }
+
+    input[type=range].form-range::-moz-range-track {
+        height: 8px;
+        border-radius: 6px;
+        background: linear-gradient(to right, #28a745 0%, #28a745 50%, #d4edda 50%, #d4edda 100%);
+        transition: background 0.3s ease;
+    }
+
+    input[type=range].form-range::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 20px;
+        height: 20px;
+        background: #28a745;
+        border-radius: 50%;
+        cursor: pointer;
+        box-shadow: 0 0 5px rgba(40, 167, 69, 0.7);
+        transition: background 0.3s ease, box-shadow 0.3s ease;
+        margin-top: -6px;
+        position: relative;
+        z-index: 3;
+    }
+
+    input[type=range].form-range::-webkit-slider-thumb:hover {
+        background: #1e7e34;
+        box-shadow: 0 0 8px rgba(30, 126, 52, 0.9);
+    }
+
+    input[type=range].form-range::-moz-range-thumb {
+        width: 20px;
+        height: 20px;
+        background: #28a745;
+        border-radius: 50%;
+        cursor: pointer;
+        box-shadow: 0 0 5px rgba(40, 167, 69, 0.7);
+        transition: background 0.3s ease, box-shadow 0.3s ease;
+        border: none;
+        position: relative;
+        z-index: 3;
+    }
+
+    input[type=range].form-range::-moz-range-thumb:hover {
+        background: #1e7e34;
+        box-shadow: 0 0 8px rgba(30, 126, 52, 0.9);
+    }
+
+    input[type=range].form-range::-moz-range-progress {
+        background-color: #28a745;
+        border-radius: 6px;
+        height: 8px;
+    }
+</style>
+{% endblock %}
+
+{% block title %}Buscar Repuestos | Fast Repuestos{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+       
+        <aside class="col-md-3 mb-4">
+            <div class="bg-light border rounded p-3 shadow-sm">
+                <h5 class="mb-3">📂 Filtros</h5>
+                <form method="GET" id="filter-form">
+                    <input type="hidden" name="q" value="{{ request.GET.q }}">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Fuente</label>
+                        <select name="fuente" id="fuente" class="form-select">
+                            <option value="all" {% if fuente == 'all' %}selected{% endif %}>Todas</option>
+                            <option value="local" {% if fuente == 'local' %}selected{% endif %}>Empresas registradas</option>
+                            <option value="external" {% if fuente == 'external' %}selected{% endif %}>Tiendas externas</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">País (tiendas externas)</label>
+                        <select name="pais" id="pais" class="form-select">
+                            <option value="">Todos</option>
+                            {% for p in paises %}
+                                <option value="{{ p.id }}" {% if p.id|stringformat:"s" == pais_id %}selected{% endif %}>{{ p.nombre }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Categoría</label>
+                        <select name="categoria" id="categoria" class="form-select">
+                            <option value="">Todas</option>
+                            {% for categoria in categorias %}
+                                <option value="{{ categoria.id }}" {% if categoria.id|stringformat:"s" == request.GET.categoria %}selected{% endif %}>
+                                    {{ categoria.nombre }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Marca</label>
+                        <select name="marca" id="marca" class="form-select">
+                            <option value="">Todas</option>
+                            {% for m in marcas %}
+                                <option value="{{ m }}" {% if m == request.GET.marca %}selected{% endif %}>{{ m }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Modelo Vehiculo Compatible:</label>
+                        <select name="modelo" id="modelo" class="form-select">
+                            <option value="">Todos</option>
+                            {% for mod in modelos %}
+                                <option value="{{ mod }}" {% if mod == request.GET.modelo %}selected{% endif %}>{{ mod }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">💰 Precio máximo: <span id="precio_valor">{{ request.GET.precio_max|default:4999 }}</span></label>
+                        <input type="range" name="precio_max" class="form-range" min="0" max="5000" step="10"
+                               id="precio_max_slider" value="{{ request.GET.precio_max|default:4999 }}">
+                    </div>
+                    <button type="submit" class="btn btn-outline-danger w-100">Aplicar filtros</button>
+                </form>
+            </div>
+        </aside>
+
+       
+        <div class="col-md-9">
+            <div class="bg-white shadow-sm rounded p-4 mb-4">
+                <h2 class="text-center mb-4">🔍 Encuentra tu repuesto</h2>
+            <form method="GET" class="row g-3">
+                <div class="col-9">
+                    <input type="text" name="q" id="q" class="form-control search-input"
+                        placeholder="Buscar por nombre..." value="{{ request.GET.q }}">
+                </div>
+                <div class="col-3">
+                    <button type="submit" class="btn search-btn w-100">Buscar</button>
+                </div>
+            </form>
+
+            </div>
+
+            <h4 class="mb-4">🛒 Resultados encontrados</h4>
+            <div class="row">
+                {% for item in resultados %}
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="card h-100 shadow-sm">
+                            {% if item.imagen_url %}
+                                <img src="{{ item.imagen_url }}" class="card-img-top" alt="{{ item.nombre }}">
+                            {% else %}
+                                <img src="{% static 'Core/images/logo.png' %}" class="card-img-top" alt="{{ item.nombre }}">
+                            {% endif %}
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title">{{ item.nombre }}</h5>
+                                <p class="card-text mb-1">🏷️ {{ item.marca }}</p>
+                                <p class="card-text mb-1">💵 <strong>{{ item.moneda }} {{ item.precio }}</strong></p>
+                                <p class="card-text mb-1">🏢 {{ item.proveedor }}</p>
+                                <p class="card-text mb-2">🌎 {{ item.pais }}</p>
+                                {% if item.tipo == 'local' %}
+                                    <a href="{% url 'detalle_repuesto' item.id %}" class="btn btn-outline-primary mt-auto w-100">Ver más</a>
+                                {% else %}
+                                    <a href="{% url 'ir_oferta_externa' item.id %}" class="btn btn-success mt-auto w-100" target="_blank" rel="noopener">Ir a tienda</a>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                {% empty %}
+                    <div class="col-12">
+                        <div class="alert alert-warning text-center">⚠️ No se encontraron repuestos con los criterios dados.</div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const form = document.getElementById("filter-form");
+
+    ["fuente", "pais", "categoria", "marca", "modelo", "precio_max_slider"].forEach(function (id) {
+        const element = document.getElementById(id);
+        if (element) {
+            element.addEventListener("change", function () {
+                form.submit();
+            });
+        }
+    });
+
+    const precioSlider = document.getElementById("precio_max_slider");
+    const precioValor = document.getElementById("precio_valor");
+
+    if (precioSlider && precioValor) {
+        precioSlider.addEventListener("input", function () {
+            precioValor.textContent = precioSlider.value;
+        });
+    }
+});
+</script>
+{% endblock %}

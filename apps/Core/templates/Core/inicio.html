@@ -1,0 +1,137 @@
+{% extends 'Core/base.html' %}
+{% load static %}
+
+{% block title %}Inicio | Fast Repuestos{% endblock %}
+
+{% block content %}
+<style>
+.hero {
+    background-image: url("{% static 'Core/images/fondo.jpg' %}");
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding: 80px 20px;
+    position: relative;
+    text-align: center;
+    transition: background 1s ease-in-out;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    animation: fadeIn 2s ease-in-out;
+}
+
+.hero h1 {
+    font-size: 3em;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    font-size: 1.3em;
+}
+
+.section-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+    padding: 0 20px 60px 20px;
+}
+
+.card {
+    background-color: white;
+    color: #333;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+}
+
+.card h3 {
+    color: #e58e26;
+    margin-bottom: 15px;
+    font-size: 1.5em;
+}
+
+.card p {
+    font-size: 1em;
+    line-height: 1.5;
+}
+
+.card a {
+    display: inline-block;
+    margin-top: 10px;
+    color: #e58e26;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.card a:hover {
+    text-decoration: underline;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 2.2em;
+    }
+    .hero p {
+        font-size: 1.1em;
+    }
+    .card {
+        padding: 20px;
+    }
+}
+</style>
+
+<div class="hero">
+    <div class="hero-content">
+        <h1>Bienvenido a Fast Repuestos</h1>
+        <p>Encuentra tus repuestos de forma fácil, rápida y eficiente.</p>
+    </div>
+</div>
+
+<div class="section-grid">
+    <div class="card">
+        <h3>Cada vez somos mas</h3>
+        <p>¿Necesitas vender tus Repuestos? Administra y Vende tus repuestos de forma fácil, rápida y eficiente.</p>
+        <a href="{% url 'registrar_admin' %}">Unete a Nosotros &gt;</a>
+    </div>
+    
+    <div class="card">
+        <h3>Repuesto andas Buscando</h3>
+        <p>¿Necesitas un Repuesto para tu vehiculo?</p>
+        <a href="{% url 'buscar_repuestos' %}">Encuentralo en nuestras tiendas &gt;</a>
+    </div>
+    <div class="card">
+        <h3>Quienes somos</h3>
+        <p>Descubra por qué somos la tienda de repuestos para automóviles más confiable del país.</p>
+        <a href="#">Más información &gt;</a>
+    </div>
+    <div class="card">
+        <h3>Empieza a ahorrar</h3>
+        <p>Consulta ofertas y promociones exclusivas en tu tienda local Fast Repuestos.</p>
+        <a href="#">Promociones de la tienda &gt;</a>
+    </div>
+    
+</div>
+{% endblock %}

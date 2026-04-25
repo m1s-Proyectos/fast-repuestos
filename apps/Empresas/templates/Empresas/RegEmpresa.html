@@ -1,0 +1,38 @@
+
+{% extends 'Core/base.html' %}
+{% load static %}
+{% load widget_tweaks %}
+
+{% block title %}Registrar Empresa | Fast Repuestos{% endblock %}
+
+{% block navbar_links %}
+    <li class="nav-item"><a class="nav-link" href="#"></a></li>
+    <li class="nav-item"><a class="nav-link" href="#"></a></li>
+{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow-lg p-4 rounded-4">
+                <h3 class="mb-4 text-center">Registrar Datos de tu Empresa</h3>
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    {% for field in form %}
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">{{ field.label }}</label>
+                            {% render_field field class="form-control" %}
+                            {% if field.errors %}
+                                <small class="text-danger">{{ field.errors.0 }}</small>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary">Guardar Empresa</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
